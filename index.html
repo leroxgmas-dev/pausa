@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pausa - Apoyo emocional</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f8fb;color:#1f2d3d;line-height:1.5}
+nav{background:#1e3a5f;padding:12px;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;position:sticky;top:0}
+nav a{color:#fff;text-decoration:none;font-weight:bold;font-size:15px}
+header{background:linear-gradient(135deg,#4aa3a2,#1e3a5f);color:#fff;text-align:center;padding:60px 20px}
+header h1{font-size:2.4rem;margin-bottom:10px}
+section{max-width:900px;margin:0 auto;padding:30px 18px}
+h2{color:#1e3a5f;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border-radius:12px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.card h3{color:#4aa3a2;margin-bottom:8px}
+input,textarea,select{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #bbb;border-radius:8px;font-size:16px}
+button{background:#4aa3a2;color:#fff;border:none;padding:12px 18px;border-radius:8px;font-size:16px;cursor:pointer}
+button:hover{background:#3a8887}
+#chatbox{background:#fff;border-radius:12px;padding:12px;height:260px;overflow-y:auto;margin-bottom:10px;box-shadow:0 2px 8px rgba(0,0,0,.1)}
+.msg{margin:6px 0;padding:8px 12px;border-radius:12px;max-width:85%}
+.bot{background:#e3f1f1}
+.user{background:#1e3a5f;color:#fff;margin-left:auto}
+#adminPanel{display:none}
+.item{background:#fff;padding:12px;border-radius:8px;margin-bottom:10px;border-left:4px solid #4aa3a2}
+footer{background:#1e3a5f;color:#fff;text-align:center;padding:20px;margin-top:30px}
+.aviso{background:#fff3cd;padding:12px;border-radius:8px;margin-top:12px;font-size:14px}
+</style>
+</head>
+<body>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#recursos">Recursos</a>
+<a href="#chat">Chat</a>
+<a href="#contacto">Contacto</a>
+<a href="#admin">Admin</a>
+</nav>
+
+<header id="inicio">
+<h1>Pausa</h1>
+<p>Un espacio para respirar, hablar y sentirte acompañado.</p>
+</header>
+
+<section>
+<h2>Sobre el proyecto</h2>
+<p>Pausa es una plataforma de apoyo emocional que ofrece recursos prácticos, un chat de acompañamiento y un formulario para pedir orientación. No reemplaza a un profesional de la salud mental.</p>
+<div class="aviso">Si estás en peligro o pensando en hacerte daño, busca ayuda inmediata: llama a la línea de emergencias de tu país o habla con alguien de confianza ahora.</div>
+</section>
+
+<section id="recursos">
+<h2>Recursos</h2>
+<div class="grid">
+<div class="card"><h3>Respiración 4-7-8</h3><p>Inhala 4 segundos, sostén 7 y exhala 8. Repite 4 veces para bajar la ansiedad.</p></div>
+<div class="card"><h3>Técnica 5-4-3-2-1</h3><p>Nombra 5 cosas que ves, 4 que tocas, 3 que oyes, 2 que hueles y 1 que saboreas.</p></div>
+<div class="card"><h3>Diario emocional</h3><p>Escribe cada noche cómo te sentiste y por qué. Ayuda a entender tus emociones.</p></div>
+<div class="card"><h3>Pausas activas</h3><p>Camina 10 minutos o estira el cuerpo. El movimiento mejora el ánimo.</p></div>
+<div class="card"><h3>Higiene del sueño</h3><p>Acuéstate a la misma hora y evita pantallas antes de dormir.</p></div>
+<div class="card"><h3>Hablar con alguien</h3><p>Contarle a una persona de confianza lo que sientes alivia más de lo que parece.</p></div>
+</div>
+</section>
+
+<section id="chat">
+<h2>Chat de acompañamiento</h2>
+<div id="chatbox"><div class="msg bot">Hola, soy el asistente de Pausa. Cuéntame cómo te sientes: ansioso, triste, estresado, solo o cansado.</div></div>
+<input id="chatInput" placeholder="Escribe cómo te sientes...">
+<button onclick="enviar()">Enviar</button>
+</section>
+
+<section id="contacto">
+<h2>Pide orientación</h2>
+<form id="form">
+<label>Nombre</label><input id="nombre" required>
+<label>Correo</label><input id="correo" type="email" required>
+<label>Motivo</label>
+<select id="motivo"><option>Ansiedad</option><option>Estrés</option><option>Tristeza</option><option>Otro</option></select>
+<label>Mensaje</label><textarea id="mensaje" rows="4" required></textarea>
+<button type="submit">Enviar solicitud</button>
+</form>
+<p id="ok" style="color:green;margin-top:10px"></p>
+</section>
+
+<section id="admin">
+<h2>Panel admin</h2>
+<div id="loginBox">
+<input id="user" placeholder="Usuario">
+<input id="pass" type="password" placeholder="Contraseña">
+<button onclick="login()">Entrar</button>
+<p id="err" style="color:red"></p>
+</div>
+<div id="adminPanel">
+<h3>Solicitudes recibidas</h3>
+<div id="lista"></div>
+<button onclick="borrar()">Borrar todas</button>
+<button onclick="salir()" style="background:#999">Salir</button>
+</div>
+</section>
+
+<footer>Pausa - Proyecto final Jóvenes Creativos</footer>
+
+<script>
+function add(t,c){var b=document.getElementById('chatbox');var d=document.createElement('div');d.className='msg '+c;d.textContent=t;b.appendChild(d);b.scrollTop=b.scrollHeight}
+function responder(t){t=t.toLowerCase();
+if(/suicid|morir|matarme|hacerme daño|no quiero vivir/.test(t))return 'Lo que sientes importa y no tienes que cargarlo solo. Por favor llama ahora a la línea de emergencias de tu país o busca a alguien de confianza que esté cerca.';
+if(/ansi|nervio|pánico|panico/.test(t))return 'La ansiedad es dura, pero pasa. Prueba la respiración 4-7-8 que está en Recursos: inhala 4, sostén 7, exhala 8.';
+if(/trist|llor|deprim/.test(t))return 'Siento que estés triste. Está bien sentirlo. Escribir en un diario o hablar con alguien de confianza puede ayudar.';
+if(/estres|estrés|agobi/.test(t))return 'El estrés se acumula. Haz una pausa activa de 10 minutos y respira profundo. Si quieres, pide orientación en el formulario.';
+if(/solo|soledad/.test(t))return 'Sentirse solo duele. Escríbele hoy a una persona cercana, aunque sea un mensaje corto.';
+if(/cansad|sueño|dormir|insomnio/.test(t))return 'El descanso es clave. Intenta dormir a la misma hora y evitar el celular antes de acostarte.';
+return 'Gracias por contármelo. ¿Puedes decirme más? Si quieres hablar con una persona, usa el formulario de contacto.'}
+function enviar(){var i=document.getElementById('chatInput');var t=i.value.trim();if(!t)return;add(t,'user');i.value='';setTimeout(function(){add(responder(t),'bot')},500)}
+document.getElementById('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter')enviar()});
+
+document.getElementById('form').addEventListener('submit',function(e){e.preventDefault();
+var l=JSON.parse(localStorage.getItem('solicitudes')||'[]');
+l.push({n:nombre.value,c:correo.value,m:motivo.value,t:mensaje.value,f:new Date().toLocaleString()});
+localStorage.setItem('solicitudes',JSON.stringify(l));
+document.getElementById('ok').textContent='Solicitud enviada. Gracias por escribirnos.';this.reset()});
+
+function login(){if(user.value==='admin'&&pass.value==='pausa2026'){loginBox.style.display='none';adminPanel.style.display='block';mostrar()}else{err.textContent='Usuario o contraseña incorrectos'}}
+function mostrar(){var l=JSON.parse(localStorage.getItem('solicitudes')||'[]');var h='';if(!l.length)h='<p>No hay solicitudes todavía.</p>';l.forEach(function(s){h+='<div class="item"><b>'+s.n+'</b> ('+s.c+')<br>Motivo: '+s.m+'<br>'+s.t+'<br><small>'+s.f+'</small></div>'});lista.innerHTML=h}
+function borrar(){localStorage.removeItem('solicitudes');mostrar()}
+function salir(){adminPanel.style.display='none';loginBox.style.display='block';pass.value=''}
+</script>
+</body>
+</html>
