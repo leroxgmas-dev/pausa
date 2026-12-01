@@ -1,0 +1,46 @@
+name: Validate Pausa
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  static-checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: |
+          for file in assets/js/*.js; do
+            echo "Checking $file"
+            node --check "$file"
+          done
+      - name: Check referenced project files
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          class Assets(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.paths=[]
+              def handle_starttag(self, tag, attrs):
+                  attrs=dict(attrs)
+                  for key in ("src","href"):
+                      value=attrs.get(key,"")
+                      if value and not value.startswith(("http://","https://","mailto:","tel:","#","data:")):
+                          self.paths.append(value.split("#")[0].split("?")[0])
+          parser=Assets()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          missing=[p for p in parser.paths if p and not Path(p).exists()]
+          if missing:
+              raise SystemExit("Missing referenced files: "+", ".join(missing))
+          print("All local HTML assets exist.")
+          PY
