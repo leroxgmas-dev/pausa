@@ -1,6 +1,6 @@
-# Pausa 🌿
+# Respira 🌿
 
-**Pausa** es una plataforma educativa de bienestar y orientación emocional. Reúne recursos de autocuidado, un asistente conversacional y un formulario de contacto. No es un servicio clínico, no diagnostica y no sustituye la atención de profesionales.
+**Respira** es una plataforma educativa de bienestar y orientación emocional. Reúne recursos de autocuidado, un asistente conversacional y un formulario de contacto. No es un servicio clínico, no diagnostica y no sustituye la atención de profesionales.
 
 ## Demo publicada
 https://leroxgmas-dev.github.io/pausa/
