@@ -4,7 +4,7 @@ Registrar resultado como **Aprobado**, **Fallido** o **No aplica** y anotar evid
 
 ## A. Publicación y navegación
 - [ ] La URL pública abre sin error.
-- [ ] El logotipo Pausa lleva al inicio.
+- [ ] El logotipo Respira lleva al inicio.
 - [ ] Los enlaces del menú llevan a su sección.
 - [ ] En móvil, el menú abre, cierra y permite navegar.
 - [ ] No hay desplazamiento horizontal en pantalla móvil.
