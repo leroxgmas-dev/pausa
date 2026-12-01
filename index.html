@@ -7,9 +7,6 @@
   <meta name="description" content="Pausa: un espacio digital de orientación emocional, recursos de autocuidado y acompañamiento responsable.">
   <title>Pausa | Apoyo emocional y autocuidado</title>
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script defer src="assets/js/config.js"></script>
@@ -235,7 +232,7 @@ div>
 
   <div class="resource-modal" id="resourceModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-panel"><button class="modal-close" type="button" data-close-modal aria-label="Cerrar">×</button><div class="modal-icon" id="modalIcon">✳</div><span class="section-kicker" id="modalCategory">RECURSO</span><h2 id="modalTitle">Recurso</h2><p id="modalDescription"></p><div id="modalSteps" class="modal-steps"></div><button class="button button-dark" id="modalAction" type="button">Comenzar</button><p id="modalFeedback" class="form-feedback" aria-live="polite"></p></div>
+    <div class="modal-panel"><button class="modal-close" id="modalClose" type="button" data-close-modal aria-label="Cerrar">×</button><div class="modal-icon" id="modalIcon">✳</div><span class="section-kicker" id="modalCategory">RECURSO</span><h2 id="modalTitle">Recurso</h2><p id="modalDescription"></p><div id="modalSteps" class="modal-steps"></div><button class="button button-dark" id="modalAction" type="button">Comenzar</button><p id="modalFeedback" class="form-feedback" aria-live="polite"></p></div>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
