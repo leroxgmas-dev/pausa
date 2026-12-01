@@ -1,18 +1,16 @@
 /* Configuración de Respira.
-   Las claves públicas de Supabase pueden estar en el navegador si RLS está activo.
+   La clave publishable de Supabase es pública y está protegida por RLS.
    NUNCA pongas aquí service_role, contraseñas de administración ni claves de Gemini. */
 window.PAUSA_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://vjylgnubbxqvzlwptkfm.supabase.co",
+  supabaseAnonKey: "sb_publishable_fUxfHUOAwkEPYGntdodQAg_wwQo5rGh",
   aiEndpoint: "",
   appName: "Respira",
   demoAdminEmail: "admin@respira.demo",
   demoAdminPassword: "Respira2026"
 };
 window.PAUSA_CONFIG.isBackendConfigured = function () {
-  return Boolean(this.supabaseUrl && this.supabaseAnonKey &&
-    this.supabaseUrl.indexOf("TU-PROYECTO") === -1 &&
-    this.supabaseAnonKey.indexOf("TU_CLAVE") === -1);
+  return Boolean(this.supabaseUrl && this.supabaseAnonKey);
 };
 window.PAUSA_CONFIG.getAiEndpoint = function () {
   if (this.aiEndpoint) return this.aiEndpoint;
