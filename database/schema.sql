@@ -57,3 +57,8 @@ create policy "admins can read own membership" on public.admins
 -- Después de crear el usuario en Authentication, un administrador ejecuta:
 -- insert into public.admins (user_id)
 -- select id from auth.users where email = 'CORREO_ADMIN';
+
+-- Explicit table privileges; RLS policies remain the authorization boundary.
+grant insert on table public.requests to anon, authenticated;
+grant select, update, delete on table public.requests to authenticated;
+grant select on table public.admins to authenticated;
