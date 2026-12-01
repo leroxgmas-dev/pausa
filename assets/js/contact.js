@@ -13,7 +13,6 @@ var result=await window.PAUSA_DB.createRequest(payload);
 form.reset();
 feedback.textContent=result.mode==="supabase"?"Solicitud recibida. Gracias por escribir a Pausa.":"Solicitud guardada en este navegador (modo demostración). Para que el equipo la vea desde otros dispositivos, conecta Supabase.";
 if(result.mode==="local")mode.textContent="Modo local: los datos quedan en este navegador y no se comparten con otros dispositivos.";
-}else{}
 }catch(error){feedback.textContent="No pudimos guardar tu solicitud. Inténtalo de nuevo más tarde.";feedback.classList.add("error");console.error(error);}
 finally{button.disabled=false;button.innerHTML='Enviar solicitud <span aria-hidden="true">↗</span>';}
 });
