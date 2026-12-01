@@ -1,4 +1,4 @@
-/* Configuración de Pausa.
+/* Configuración de Respira.
    Las claves públicas de Supabase pueden estar en el navegador si RLS está activo.
    NUNCA pongas aquí service_role, contraseñas de administración ni claves de Gemini. */
 window.PAUSA_CONFIG = {
@@ -6,8 +6,8 @@ window.PAUSA_CONFIG = {
   supabaseAnonKey: "",
   aiEndpoint: "",
   appName: "Respira",
-  demoAdminEmail: "admin@pausa.demo",
-  demoAdminPassword: "Pausa2026"
+  demoAdminEmail: "admin@respira.demo",
+  demoAdminPassword: "Respira2026"
 };
 window.PAUSA_CONFIG.isBackendConfigured = function () {
   return Boolean(this.supabaseUrl && this.supabaseAnonKey &&
