@@ -15,7 +15,7 @@
   ];
   function add(text,kind){
     var el=document.createElement("div");el.className="chat-message "+(kind==="user"?"user-message":"bot-message");
-    var label=document.createElement("span");label.className="message-label";label.textContent=kind==="user"?"TÚ":"PAUSA";
+    var label=document.createElement("span");label.className="message-label";label.textContent=kind==="user"?"TÚ":"RESPIRA";
     var p=document.createElement("p");p.textContent=text;el.append(label,p);messages.appendChild(el);messages.scrollTop=messages.scrollHeight;
   }
   function localReply(text){
