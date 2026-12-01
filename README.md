@@ -48,7 +48,7 @@ Abre http://localhost:8000. También puedes abrir \`index.html\` directamente, a
 ## Modo demostración (predeterminado)
 No se incluyen credenciales externas en el repositorio.
 - El formulario guarda solicitudes en \`localStorage\`, dentro del navegador actual. No se comparten con otros dispositivos.
-- Acceso de demostración: \`admin@pausa.demo\` / \`Pausa2026\`. Es público, no es seguro y solo sirve para probar la interfaz con datos ficticios. No lo uses para datos reales.
+- Acceso de demostración: \`admin@respira.demo\` / \`Respira2026\`. Es público, no es seguro y solo sirve para probar la interfaz con datos ficticios. No lo uses para datos reales.
 - El asistente utiliza respuestas guiadas por reglas. No es IA generativa hasta conectar la Edge Function.
 
 ## Activar backend con Supabase
