@@ -5,7 +5,7 @@ window.PAUSA_CONFIG = {
   supabaseUrl: "",
   supabaseAnonKey: "",
   aiEndpoint: "",
-  appName: "Pausa",
+  appName: "Respira",
   demoAdminEmail: "admin@pausa.demo",
   demoAdminPassword: "Pausa2026"
 };
