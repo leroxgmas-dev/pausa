@@ -28,7 +28,7 @@
     var endpoint=window.PAUSA_CONFIG&&window.PAUSA_CONFIG.getAiEndpoint();
     if(endpoint){
       try{
-        var response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:text})});
+        var response=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json","apikey":window.PAUSA_CONFIG.supabaseAnonKey},body:JSON.stringify({message:text})});
         if(!response.ok)throw new Error("El asistente IA no está disponible.");
         var data=await response.json();if(data.reply&&typeof data.reply==="string")return data.reply;
       }catch(error){console.warn("Se usará el modo de respuestas guiadas.",error);}
