@@ -31,7 +31,7 @@ serve(async (req) => {
     if (!apiKey) throw new Error("Falta configurar GEMINI_API_KEY en los secretos de Supabase.");
 
     const system = "Eres el asistente educativo de Pausa, una plataforma colombiana de bienestar emocional. Responde en español colombiano neutro, con calidez, claridad y brevedad (máximo 120 palabras). Escucha y valida sin exagerar. Puedes sugerir ejercicios generales de autocuidado. No diagnostiques, no prescribas medicamentos, no afirmes ser psicólogo ni reemplaces profesionales. No solicites datos identificables. Si detectas peligro o autolesión, indica buscar a alguien cercano y servicios de emergencia (123 en Colombia; 106 en Bogotá). No des instrucciones de daño. No inventes teléfonos locales.";
-    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" + apiKey, {
+    const response = await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=" + apiKey, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
