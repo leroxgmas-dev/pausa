@@ -1,0 +1,6 @@
+project_id = "pausa"
+
+[functions.pausa-ai]
+# This demo endpoint is public because the static frontend has no user login.
+# Before production, add rate limiting/CAPTCHA or require authenticated requests.
+verify_jwt = false
