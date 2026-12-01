@@ -1,7 +1,7 @@
-# Arquitectura de Pausa
+# Arquitectura de Respira
 
 ## 1. Vista general
-Pausa está construida como una aplicación web estática publicada en GitHub Pages. La capa de presentación usa HTML5, CSS3 y JavaScript modular sin un framework de frontend.
+Respira está construida como una aplicación web estática publicada en GitHub Pages. La capa de presentación usa HTML5, CSS3 y JavaScript modular sin un framework de frontend.
 
 ## 2. Componentes
 - \`index.html\`: estructura semántica y secciones de la aplicación.
@@ -14,7 +14,7 @@ Pausa está construida como una aplicación web estática publicada en GitHub Pa
 - \`assets/js/supabase-client.js\`: abstracción de persistencia, autenticación y modo local.
 - \`assets/js/config.js\`: configuración pública de los servicios.
 - \`database/schema.sql\`: tablas y políticas de seguridad de Supabase.
-- \`supabase/functions/pausa-ai/index.ts\`: función de servidor que consulta Gemini sin exponer la API key.
+- \`supabase/functions/respira-ai/index.ts\`: función de servidor que consulta Gemini sin exponer la API key.
 
 ## 3. Flujo del formulario
 1. El usuario completa el formulario y acepta el aviso de uso de datos.
